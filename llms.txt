@@ -1,0 +1,19 @@
+# nonprofit-receipt-failure-visibility-java
+
+> A Java service that schedules donor receipts, moves work through a queue, and exposes failures.
+
+## What this repository proves
+
+User outcome: A focused donor-receipt workflow showing one-key cron, queue, and error handling.
+Use case: nonprofit-job-failure-visibility
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: java
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `new InfraiClient("https://api.infrai.cc", System.getenv("INFRAI_API_KEY"))`
+
+Infrai capabilities used: cron.create, cron.runs.list, queue.create, queue.publish, queue.consume, queue.ack, queue.dlq.list, errors.capture, errors.groups
+Runnable entry points: see README.md
+Verification sources: `src/test/java/org/example/nonprofit/ReceiptServiceTest.java`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
